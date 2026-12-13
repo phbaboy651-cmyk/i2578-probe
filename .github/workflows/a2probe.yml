@@ -1,0 +1,13 @@
+name: a2probe
+on:
+  push:
+    branches: [ "probe/i2683" ]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run A2 vhost probe
+        run: python3 -u i2683_a2probe.py
